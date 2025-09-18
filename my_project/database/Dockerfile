@@ -1,9 +1,6 @@
-# PostgreSQL image as the base image
-
-
-# Copy the initialization script into the container
-COPY init.sql /docker-entrypoint-initdb.d/
-
-# Expose the default PostgreSQL port
-
+FROM postgres:15
+ENV POSTGRES_USER=myuser
+ENV POSTGRES_PASSWORD=mypassword
+ENV POSTGRES_DB=mydb
+EXPOSE 5432
 

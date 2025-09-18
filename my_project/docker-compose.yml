@@ -1,13 +1,28 @@
-version: '3'
 services:
   web:
     build: ./web
+    container_name: my_project_web
     ports:
-      - "8888:8080"
+      - "5000:5000"
+    volumes:
+      - ./web:/app
     depends_on:
-      - database
-      - cache 
-    database:
-      build: ./database
-    cache:
-      build: ./cache
+      - db
+      - cache
+
+  db:
+    build: ./database
+    container_name: my_project_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: mydb
+
+  cache:
+    build: ./cache
+    container_name: my_project_cache
+    ports:
+      - "6379:6379"
+
